@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceCart AI - Multilingual Smart Voice Assistant</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Cache Buster v5.0 -->
+  <link rel="stylesheet" href="styles.css?v=5.0" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo-container">
+      <div class="logo-icon">🎙️</div>
+      <div>
+        <span class="logo-text">VoiceCart AI</span>
+        <span class="logo-tag">MULTILINGUAL VOICE & UI</span>
+      </div>
+    </div>
+    
+    <div class="nav-controls">
+      <select id="langSelect" class="lang-selector" title="Select Voice Language">
+        <option value="en-IN" selected>🇮🇳 English (India)</option>
+        <option value="en-US">🇺🇸 English (US)</option>
+        <option value="hi-IN">🇮🇳 हिन्दी (Hindi)</option>
+        <option value="es-ES">🇪🇸 Español (Spanish)</option>
+        <option value="fr-FR">🇫🇷 Français (French)</option>
+      </select>
+
+      <button id="speechToggle" class="speech-toggle-btn">
+        🔊 Voice Feedback: ON
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-content">
+        <h1>Multilingual Smart Voice Assistant 🎙️</h1>
+        <p>Switch voice language anytime! Product titles, shopping cart items, and AI voice feedback update automatically.</p>
+        
+        <div class="voice-command-chips">
+          <span class="chip" onclick="triggerVoiceExample('half kg oranges')">💬 "half kg oranges"</span>
+          <span class="chip" onclick="triggerVoiceExample('एक दर्जन केले')">💬 "एक दर्जन केले"</span>
+          <span class="chip" onclick="triggerVoiceExample('Add 1/2 kg oranges, 1 L milk and 500g paneer')">💬 "Add 1/2 kg oranges, 1 L milk & 500g paneer"</span>
+          <span class="chip" onclick="triggerVoiceExample('Switch language to Hindi')">💬 "Switch language to Hindi"</span>
+        </div>
+      </div>
+      
+      <div class="hero-graphic">
+        <div class="hero-img-stack">
+          <img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=300&q=80" class="hero-thumb" alt="Oranges" />
+          <img src="https://images.unsplash.com/photo-1559561853-08451507cbe7?auto=format&fit=crop&w=300&q=80" class="hero-thumb" alt="Paneer" />
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80" class="hero-thumb" alt="Milk" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid Layout -->
+    <div class="app-grid">
+      
+      <!-- Left Column: Catalog & Visual Search with Pictures -->
+      <div>
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span>📷 Product Search Catalog</span>
+              <span class="title-badge">Real-Time Multilingual Names</span>
+            </h2>
+          </div>
+
+          <!-- Search Input & Price Filters -->
+          <div class="search-box-container">
+            <div class="search-input-wrapper">
+              <input type="text" id="searchInput" class="search-input" placeholder="Search in English, Hindi, Spanish, or French..." />
+            </div>
+            <button class="btn-filter-price" onclick="filterByPrice(100, this)">Under ₹100</button>
+            <button class="btn-filter-price" onclick="filterByPrice(200, this)">Under ₹200</button>
+          </div>
+
+          <!-- Product Cards Grid -->
+          <div id="productGrid" class="product-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Shopping List & AI Insights -->
+      <div>
+        
+        <!-- Shopping List Card -->
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span>🛒 My Shopping List</span>
+            </h2>
+            <button id="clearAllBtn" class="btn-clear-all">Clear All</button>
+          </div>
+
+          <div id="shoppingListContainer" class="shopping-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="list-summary">
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Total Items</div>
+              <div id="totalItemCount" style="font-size: 1.2rem; font-weight: 800; color: var(--text-dark);">0</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Estimated Total</div>
+              <div id="totalPrice" class="total-price">₹0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI Insights Card -->
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">
+              <span>✨ AI Smart Insights</span>
+            </h2>
+          </div>
+
+          <div id="aiSuggestionsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <h3 style="font-size: 0.95rem; font-weight: 800; margin: 1.25rem 0 0.75rem; color: var(--text-dark);">
+            🥘 1-Click Desi Combo Kits
+          </h3>
+          <div id="recipeKitsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Floating Voice Microphone & Transcript Indicator -->
+  <div class="floating-mic-container">
+    <div id="micTranscript" class="mic-live-transcript" style="display: none;">
+      <div class="mic-pulse-dot"></div>
+      <span id="transcriptText">Listening... Speak "half kg oranges" or "एक दर्जन केले"</span>
+    </div>
+
+    <button id="micBtn" class="mic-btn-main" title="Click to Speak Multi-Item Voice Command">
+      🎙️
+    </button>
+  </div>
+
+  <!-- Scripts with Cache Buster v5.0 -->
+  <script src="products.js?v=5.0"></script>
+  <script src="app.js?v=5.0"></script>
+
+</body>
+</html>
