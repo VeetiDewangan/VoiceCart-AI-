@@ -1,6 +1,29 @@
 # VoiceCart AI - Multilingual Smart Voice Grocery Assistant
 
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Production%20Live-brightgreen?style=for-the-badge&logo=vercel)](https://voice-cart-ai-ten.vercel.app/)
+[![Python Venv](https://img.shields.io/badge/Python-3.12%20%7C%20venv-blue?style=for-the-badge&logo=python)](requirements.txt)
+
+**Live Vercel Application**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
+
 VoiceCart AI is a web-based, voice-activated shopping list assistant designed for seamless hands-free grocery management. Built with vanilla JavaScript, the Web Speech API, and a custom multilingual NLP intent engine, VoiceCart AI allows users to add, update, reduce, and remove shopping cart items using natural voice commands in English, Hindi (Devanagari & Hinglish), Spanish, and French.
+
+---
+
+## Live Demo & Production Links
+
+- **Vercel Production App**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
+- **Vercel Deployment Preview**: [https://voice-cart-ai-git-main-veetidewangan.vercel.app/](https://voice-cart-ai-git-main-veetidewangan.vercel.app/)
+- **GitHub Repository**: [https://github.com/VeetiDewangan/VoiceCart-AI](https://github.com/VeetiDewangan/VoiceCart-AI)
+
+---
+
+## Project Setup & Compact Architecture
+
+This project is configured with a compact, isolated structure:
+- **`venv/`**: Local Python virtual environment contained entirely within the project directory.
+- **`requirements.txt`**: Minimal, lightweight dependencies (`Flask`, `gunicorn`, `Werkzeug`).
+- **`vercel.json`**: Vercel configuration for 1-click Vercel cloud deployment.
+- **`.gitignore`**: Excludes build artifacts and virtual environment binaries to keep the repository lightweight.
 
 ---
 
@@ -37,7 +60,7 @@ VoiceCart AI is a web-based, voice-activated shopping list assistant designed fo
 - **Frontend**: HTML5, CSS3 (Glassmorphism, Flexbox/Grid), JavaScript (ES6+ Vanilla).
 - **Voice & Speech**: Web Speech API (`webkitSpeechRecognition` & `SpeechSynthesis`).
 - **Audio & State**: Web Audio API (synthesized chime FX), `localStorage` state persistence.
-- **Backend Server**: Python HTTP Server (`server.py`).
+- **Backend & Cloud**: Python Flask (`server.py`), Vercel Static/Edge Cloud (`vercel.json`).
 
 ---
 
@@ -49,7 +72,10 @@ VoiceCart AI is a web-based, voice-activated shopping list assistant designed fo
 ├── styles.css       # Glassmorphism styling and CSS animations
 ├── app.js           # NLP engine, multilingual voice parser, and state logic
 ├── products.js      # Product database, recipe kits, and tag dictionary
-├── server.py        # Python HTTP web server for local execution
+├── server.py        # Python Flask web server for local execution
+├── requirements.txt # Python dependencies for virtual environment
+├── vercel.json      # Vercel deployment configuration
+├── .gitignore       # Compact git exclusion rules
 └── README.md        # Project documentation & technical approach
 ```
 
@@ -57,29 +83,41 @@ VoiceCart AI is a web-based, voice-activated shopping list assistant designed fo
 
 ## Getting Started
 
-### Prerequisites
-- Modern web browser with Web Speech API support (Google Chrome, Microsoft Edge, Brave, or Safari).
-- Python 3.x installed.
+### Local Setup (Using Isolated Virtual Environment)
 
-### Local Installation & Running
-
-1. Clone the repository:
+1. Open a terminal in the project directory:
    ```bash
-   git clone https://github.com/VeetiDewangan/VoiceCart-AI-.git
-   cd VoiceCart-AI-
+   python -m venv venv
    ```
 
-2. Launch the local web server:
+2. Activate the virtual environment & install requirements:
+   - **Windows**:
+     ```cmd
+     .\venv\Scripts\activate
+     pip install -r requirements.txt
+     ```
+   - **Linux / macOS**:
+     ```bash
+     source venv/bin/activate
+     pip install -r requirements.txt
+     ```
+
+3. Launch the local Flask server:
    ```bash
    python server.py
    ```
 
-3. Open your browser and navigate to:
+4. Open your browser and navigate to:
    ```
    http://localhost:8888
    ```
 
-4. Click the **Microphone** icon or tap any voice command chip to test commands.
+---
+
+## Live Vercel Deployment
+
+This project is deployed live on Vercel:
+- **Production URL**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
 
 ---
 
