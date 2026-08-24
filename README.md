@@ -1,23 +1,13 @@
 # VoiceCart AI - Multilingual Smart Voice Grocery Assistant
 
-[![Vercel Deployment](https://img.shields.io/badge/Vercel-Production%20Live-brightgreen?style=for-the-badge&logo=vercel)](https://voice-cart-ai-ten.vercel.app/)
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Live%20Demo-black?style=for-the-badge&logo=vercel)](https://voice-cart-ai-ten.vercel.app/)
 [![Python Venv](https://img.shields.io/badge/Python-3.12%20%7C%20venv-blue?style=for-the-badge&logo=python)](requirements.txt)
-
-**Live Vercel Application**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
 
 VoiceCart AI is a web-based, voice-activated shopping list assistant designed for seamless hands-free grocery management. Built with vanilla JavaScript, the Web Speech API, and a custom multilingual NLP intent engine, VoiceCart AI allows users to add, update, reduce, and remove shopping cart items using natural voice commands in English, Hindi (Devanagari & Hinglish), Spanish, and French.
 
 ---
 
-## Live Demo & Production Links
-
-- **Vercel Production App**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
-- **Vercel Deployment Preview**: [https://voice-cart-ai-git-main-veetidewangan.vercel.app/](https://voice-cart-ai-git-main-veetidewangan.vercel.app/)
-- **GitHub Repository**: [https://github.com/VeetiDewangan/VoiceCart-AI](https://github.com/VeetiDewangan/VoiceCart-AI)
-
----
-
-## Project Setup & Compact Architecture
+## 🛠️ Project Setup & Compact Architecture
 
 This project is configured with a compact, isolated structure:
 - **`venv/`**: Local Python virtual environment contained entirely within the project directory.
@@ -29,27 +19,27 @@ This project is configured with a compact, isolated structure:
 
 ## Key Features
 
-### Multilingual Voice Engine & Disjoint Intent Classifier
+### 🎙️ Multilingual Voice Engine & Disjoint Intent Classifier
 - **Direct Intent Recognition**: Classifies spoken commands into `ADD`, `REMOVE`, `REDUCE`, and `SET_QTY` intents without fall-through errors or accidental additions.
 - **Multilingual Recognition**: Full voice input and UI localization support for English (India/US), Hindi (हिन्दी), Spanish (Español), and French (Français).
 - **Dynamic UI Language Synchronization**: Switching languages instantly translates product titles, speech synthesis (TTS) feedback, and category headers.
 
-### Smart Quantity Reduction & Item Removal
+### 📉 Smart Quantity Reduction & Item Removal
 - **Voice Item Removal**: Speak commands like `"remove milk"`, `"दूध हटाओ"`, or `"10 लीटर दूध हटा दो"` to immediately remove items from the cart.
 - **Step Reduction & Exact Quantity Overwriting**:
   - Say `"दूध कम करो"` or `"reduce milk"` to decrease item quantity step-by-step (e.g., 3 L → 2 L → 1 L).
   - Say `"दूध 1 लीटर करो"` or `"reduce bananas to 2 dozen"` to set quantity directly to the target value.
 
-### Fractional & Regional Unit Parsing
+### ⚖️ Fractional & Regional Unit Parsing
 - Parses natural spoken quantities across languages:
   - **Fractions**: `half kg`, `1/2 kg`, `quarter kg`, `1/4 kg`, `1 1/2 doz`, `half a dozen`, `500g`, `250g`.
   - **Hindi Units**: `आधा किलो`, `पाव किलो`, `डेढ़ किलो`, `ढाई किलो`, `आधा लीटर`, `एक दर्जन`, `दो दर्जन`.
 
-### Catalog Validation & Product Search
+### 🛒 Catalog Validation & Product Search
 - **Strict Store Inventory Matching**: Only catalog items are added; unlisted items trigger out-of-stock audio alerts and toast notifications.
 - **Live Search & Price Filters**: Filter catalog items by keyword, brand, or budget (e.g., *Under ₹100*, *Under ₹200*).
 
-### AI Smart Insights & 1-Click Recipe Kits
+### ✨ AI Smart Insights & 1-Click Recipe Kits
 - **Health Substitutes & Predictions**: Suggests lactose-free alternatives (e.g., Almond Milk) and weekly staples (e.g., Atta).
 - **1-Click Recipe Kits**: Adds full ingredient bundles for recipes like *Paneer Butter Masala* or *Poha*.
 
@@ -114,10 +104,13 @@ This project is configured with a compact, isolated structure:
 
 ---
 
-## Live Vercel Deployment
+## 🚀 Deploying to Vercel
 
-This project is deployed live on Vercel:
-- **Production URL**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
+1. Log in to your [Vercel Dashboard](https://vercel.com/new).
+2. Click **Add New Project** and select this project folder.
+3. Vercel will automatically read `vercel.json` and deploy the application to a high-speed production URL.
+
+🌐 **Live Demo**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
 
 ---
 
