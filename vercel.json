@@ -1,11 +1,9 @@
 {
   "version": 2,
   "name": "voicecart-ai",
-  "cleanUrls": true,
-  "trailingSlash": false,
   "builds": [
     {
-      "src": "index.html",
+      "src": "**/*",
       "use": "@vercel/static"
     }
   ],
