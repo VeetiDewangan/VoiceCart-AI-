@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'item-2', name: 'Amul Taaza Toned Milk', hindiName: 'अमूल ताज़ा दूध', spanishName: 'Leche Entera Amul', frenchName: 'Lait Amul', category: 'Dairy & Eggs', numericQty: 1, displayQty: '1 L', price: 56, unit: 'L', checked: false }
   ];
   
-  let currentLanguage = 'en-IN'; // Synced with dropdown on load
+  let currentLanguage = 'en-IN'; 
   let speechSynthEnabled = true;
   let isListening = false;
   let maxPriceFilter = null;
@@ -29,18 +29,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const recipeKitsContainer = document.getElementById('recipeKitsContainer');
   const clearAllBtn = document.getElementById('clearAllBtn');
 
-  // Sync initial language state with dropdown value
   if (langSelect) {
     currentLanguage = langSelect.value;
   }
 
-  // MULTILINGUAL RESOLVER: Resolves name according to currently selected dropdown language!
   function getLocalizedProductName(product) {
     if (!product) return '';
     if (currentLanguage === 'hi-IN') return product.hindiName || product.name;
     if (currentLanguage === 'es-ES') return product.spanishName || product.name;
     if (currentLanguage === 'fr-FR') return product.frenchName || product.name;
-    return product.name; // Return English for en-IN and en-US
+    return product.name; 
   }
 
   // Load SpeechSynthesis Voices
@@ -393,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       speak(searchFeedback);
       showToast(searchFeedback, '🔍');
-      return; // DO NOT ADD TO CART WHEN SEARCHING!
+      return; 
     }
 
     // Price Filter Search Command
@@ -808,7 +806,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let html = '';
     filtered.forEach(p => {
-      // DYNAMICALLY LOCALIZED TITLE ON PRODUCT IMAGE CARDS STRICTLY ACCORDING TO SELECTED DROPDOWN LANGUAGE!
       const mainTitle = getLocalizedProductName(p);
       const subTitle = (currentLanguage === 'hi-IN' || currentLanguage === 'es-ES' || currentLanguage === 'fr-FR') ?
         `<div style="font-size:0.78rem; color:#64748b; font-weight:600; margin-top:2px;">${p.name}</div>` : '';

@@ -4,19 +4,19 @@
 
 ---
 
-## 🌟 Features
+## Features
 
-- **🎙️ Multi-Item Voice Recognition**: Speak multiple items in a single sentence (e.g., *"Add 2 kg apples, 1 L milk and 500g paneer"*).
-- **⚖️ Fractional Quantity Parsing**: Supports spoken fractional quantities like *"half kg oranges"*, *"1/2 kg"*, *"500g"*, *"1/2 doz"*, *"1 1/2 kg"*.
-- **🛑 Catalog-Only Validation**: Strictly matches items against available store inventory. Unlisted items trigger a clear out-of-stock audio & visual alert.
-- **💡 AI Smart Suggestions**: Health substitute recommendations, replenishment predictions, seasonal deals, and 1-click Desi recipe combo kits.
+- **Multi-Item Voice Recognition**: Speak multiple items in a single sentence (e.g., *"Add 2 kg apples, 1 L milk and 500g paneer"*).
+- **Fractional Quantity Parsing**: Supports spoken fractional quantities like *"half kg oranges"*, *"1/2 kg"*, *"500g"*, *"1/2 doz"*, *"1 1/2 kg"*.
+- **Catalog-Only Validation**: Strictly matches items against available store inventory. Unlisted items trigger a clear out-of-stock audio & visual alert.
+- **AI Smart Suggestions**: Health substitute recommendations, replenishment predictions, seasonal deals, and 1-click Desi recipe combo kits.
 - **🇮🇳 Localized Pricing & Units**: Native support for Indian Rupees (₹ INR) and regional grocery units (`kg`, `g`, `L`, `ml`, `doz`).
-- **🔊 Speech Feedback (TTS)**: Built-in voice confirmation and Web Audio API soft chimes for hands-free operations.
-- **🌐 Multilingual Voice Control**: English (India), Hindi, English (US), Spanish, and French voice input support.
+- **Speech Feedback (TTS)**: Built-in voice confirmation and Web Audio API soft chimes for hands-free operations.
+- **Multilingual Voice Control**: English (India), Hindi, English (US), Spanish, and French voice input support.
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 d:/PROJECTS/Unthinkable/
@@ -30,7 +30,7 @@ d:/PROJECTS/Unthinkable/
 
 ---
 
-## 🚀 How to Run Locally
+## How to Run Locally
 
 1. Open a terminal in the project directory:
    ```bash
@@ -44,11 +44,11 @@ d:/PROJECTS/Unthinkable/
    ```
    http://localhost:8888
    ```
-4. Click the 🎙️ **Microphone** button or use voice command chips to test.
+4. Click the **Microphone** button or use voice command chips to test.
 
 ---
 
-## 📝 Technical Approach Summary (<200 words)
+## Technical Approach Summary (<200 words)
 
 > **VoiceCart AI** combines the native Browser **Web Speech API** for real-time speech-to-text with a client-side **NLP Parsing Engine**. Sentences are tokenized across conjunctions (`and`, `,`, `plus`, `aur`) into discrete item sub-phrases. Quantity expressions—including complex fractions (*half kg*, *500g*, *1 1/2 doz*)—are mapped into exact numeric and display formats.
 >
