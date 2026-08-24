@@ -3,54 +3,53 @@
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Live%20Demo-black?style=for-the-badge&logo=vercel)](https://voice-cart-ai-ten.vercel.app/)
 [![Python Venv](https://img.shields.io/badge/Python-3.12%20%7C%20venv-blue?style=for-the-badge&logo=python)](requirements.txt)
 
-VoiceCart AI is a web-based, voice-activated shopping list assistant designed for seamless hands-free grocery management. Built with vanilla JavaScript, the Web Speech API, and a custom multilingual NLP intent engine, VoiceCart AI allows users to add, update, reduce, and remove shopping cart items using natural voice commands in English, Hindi (Devanagari & Hinglish), Spanish, and French.
+VoiceCart AI is a voice-activated grocery shopping assistant that runs entirely in the browser. You can add, update, reduce, and remove items from your cart just by speaking — in English, Hindi (Devanagari and Hinglish), Spanish, or French. No typing needed.
 
 ---
 
-## 🛠️ Project Setup & Compact Architecture
+## Project Setup
 
-This project is configured with a compact, isolated structure:
-- **`venv/`**: Local Python virtual environment contained entirely within the project directory.
-- **`requirements.txt`**: Minimal, lightweight dependencies (`Flask`, `gunicorn`, `Werkzeug`).
-- **`vercel.json`**: Vercel configuration for 1-click Vercel cloud deployment.
-- **`.gitignore`**: Excludes build artifacts and virtual environment binaries to keep the repository lightweight.
+The project is kept intentionally simple with no build tools or heavy frameworks:
+
+- **`venv/`** — Local Python virtual environment, fully self-contained inside the project folder.
+- **`requirements.txt`** — Only three dependencies: Flask, gunicorn, and Werkzeug.
+- **`vercel.json`** — Configuration for deploying to Vercel with a single click.
+- **`.gitignore`** — Keeps the repo clean by excluding venv binaries and build artifacts.
 
 ---
 
-## Key Features
+## Features
 
-### 🎙️ Multilingual Voice Engine & Disjoint Intent Classifier
-- **Direct Intent Recognition**: Classifies spoken commands into `ADD`, `REMOVE`, `REDUCE`, and `SET_QTY` intents without fall-through errors or accidental additions.
-- **Multilingual Recognition**: Full voice input and UI localization support for English (India/US), Hindi (हिन्दी), Spanish (Español), and French (Français).
-- **Dynamic UI Language Synchronization**: Switching languages instantly translates product titles, speech synthesis (TTS) feedback, and category headers.
+### Multilingual Voice Engine
 
-### 📉 Smart Quantity Reduction & Item Removal
-- **Voice Item Removal**: Speak commands like `"remove milk"`, `"दूध हटाओ"`, or `"10 लीटर दूध हटा दो"` to immediately remove items from the cart.
-- **Step Reduction & Exact Quantity Overwriting**:
-  - Say `"दूध कम करो"` or `"reduce milk"` to decrease item quantity step-by-step (e.g., 3 L → 2 L → 1 L).
-  - Say `"दूध 1 लीटर करो"` or `"reduce bananas to 2 dozen"` to set quantity directly to the target value.
+The voice engine classifies spoken commands into four intents — `ADD`, `REMOVE`, `REDUCE`, and `SET_QTY` — without any fall-through logic, so commands are never misinterpreted. It supports English (India and US), Hindi, Spanish, and French, and switching languages updates product names, TTS feedback, and category headers on the fly.
 
-### ⚖️ Fractional & Regional Unit Parsing
-- Parses natural spoken quantities across languages:
-  - **Fractions**: `half kg`, `1/2 kg`, `quarter kg`, `1/4 kg`, `1 1/2 doz`, `half a dozen`, `500g`, `250g`.
-  - **Hindi Units**: `आधा किलो`, `पाव किलो`, `डेढ़ किलो`, `ढाई किलो`, `आधा लीटर`, `एक दर्जन`, `दो दर्जन`.
+### Quantity Reduction and Item Removal
 
-### 🛒 Catalog Validation & Product Search
-- **Strict Store Inventory Matching**: Only catalog items are added; unlisted items trigger out-of-stock audio alerts and toast notifications.
-- **Live Search & Price Filters**: Filter catalog items by keyword, brand, or budget (e.g., *Under ₹100*, *Under ₹200*).
+You can remove an item by saying something like "remove milk" or "doodh hatao". To reduce quantity step by step, say "reduce milk" and it will decrease one unit at a time (3L to 2L to 1L). If you want to set an exact amount, say "doodh 1 litre karo" or "reduce bananas to 2 dozen" and it will jump straight to that value.
 
-### ✨ AI Smart Insights & 1-Click Recipe Kits
-- **Health Substitutes & Predictions**: Suggests lactose-free alternatives (e.g., Almond Milk) and weekly staples (e.g., Atta).
-- **1-Click Recipe Kits**: Adds full ingredient bundles for recipes like *Paneer Butter Masala* or *Poha*.
+### Fractional and Regional Unit Parsing
+
+The parser understands natural quantity expressions across languages, including:
+- English fractions: `half kg`, `1/2 kg`, `quarter kg`, `500g`, `1 1/2 doz`, `half a dozen`
+- Hindi units: `aadha kilo`, `paav kilo`, `dedh kilo`, `dhai kilo`, `aadha litre`, `ek darjan`
+
+### Catalog Validation and Search
+
+Only items that exist in the store catalog can be added. If you ask for something not in stock, you get an audio alert and a toast notification. The catalog also supports live keyword search and price filters (under Rs.100, under Rs.200).
+
+### Smart Suggestions and Recipe Kits
+
+The app suggests health-based substitutes (like almond milk instead of regular milk) and predicts weekly staples based on what you normally buy. There are also one-click recipe kits that add all the ingredients for a dish like Paneer Butter Masala or Poha at once.
 
 ---
 
 ## Tech Stack
 
-- **Frontend**: HTML5, CSS3 (Glassmorphism, Flexbox/Grid), JavaScript (ES6+ Vanilla).
-- **Voice & Speech**: Web Speech API (`webkitSpeechRecognition` & `SpeechSynthesis`).
-- **Audio & State**: Web Audio API (synthesized chime FX), `localStorage` state persistence.
-- **Backend & Cloud**: Python Flask (`server.py`), Vercel Static/Edge Cloud (`vercel.json`).
+- **Frontend** — HTML5, CSS3 (Glassmorphism, Flexbox/Grid), Vanilla JavaScript (ES6+)
+- **Voice and Speech** — Web Speech API (webkitSpeechRecognition and SpeechSynthesis)
+- **Audio and State** — Web Audio API for chime effects, localStorage for cart persistence
+- **Backend and Deployment** — Python Flask for local dev, Vercel for cloud hosting
 
 ---
 
@@ -58,66 +57,63 @@ This project is configured with a compact, isolated structure:
 
 ```
 .
-├── index.html       # Web UI layout & floating microphone component
-├── styles.css       # Glassmorphism styling and CSS animations
-├── app.js           # NLP engine, multilingual voice parser, and state logic
-├── products.js      # Product database, recipe kits, and tag dictionary
-├── server.py        # Python Flask web server for local execution
-├── requirements.txt # Python dependencies for virtual environment
-├── vercel.json      # Vercel deployment configuration
-├── .gitignore       # Compact git exclusion rules
-└── README.md        # Project documentation & technical approach
+├── index.html       # UI layout and floating microphone component
+├── styles.css       # Glassmorphism styling and animations
+├── app.js           # NLP engine, voice parser, and state management
+├── products.js      # Product catalog, recipe kits, and tag dictionary
+├── server.py        # Flask server for running locally
+├── requirements.txt # Python dependencies
+├── vercel.json      # Vercel deployment config
+├── .gitignore       # Git exclusion rules
+└── README.md        # This file
 ```
 
 ---
 
-## Getting Started
+## Getting Started (Local)
 
-### Local Setup (Using Isolated Virtual Environment)
+1. Create and activate a virtual environment:
 
-1. Open a terminal in the project directory:
-   ```bash
+   **Windows:**
+   ```cmd
    python -m venv venv
+   .\venv\Scripts\activate
+   pip install -r requirements.txt
    ```
 
-2. Activate the virtual environment & install requirements:
-   - **Windows**:
-     ```cmd
-     .\venv\Scripts\activate
-     pip install -r requirements.txt
-     ```
-   - **Linux / macOS**:
-     ```bash
-     source venv/bin/activate
-     pip install -r requirements.txt
-     ```
+   **Linux / macOS:**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
-3. Launch the local Flask server:
+2. Start the local server:
    ```bash
    python server.py
    ```
 
-4. Open your browser and navigate to:
+3. Open your browser and go to:
    ```
    http://localhost:8888
    ```
 
 ---
 
-## 🚀 Deploying to Vercel
+## Deploying to Vercel
 
 1. Log in to your [Vercel Dashboard](https://vercel.com/new).
-2. Click **Add New Project** and select this project folder.
-3. Vercel will automatically read `vercel.json` and deploy the application to a high-speed production URL.
+2. Click **Add New Project** and import this repository.
+3. Vercel reads `vercel.json` automatically and deploys everything.
 
-🌐 **Live Demo**: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
+Live Demo: [https://voice-cart-ai-ten.vercel.app/](https://voice-cart-ai-ten.vercel.app/)
 
 ---
 
-## Brief Write-Up of Approach
+## How It Works
 
-VoiceCart AI uses an event-driven architecture pairing the Web Speech API with a client-side NLP parsing engine. Spoken input is split across multi-item conjunctions (`and`, `,`, `aur`) into discrete sub-phrases. A disjoint intent classifier evaluates each sub-phrase for `REMOVE`, `REDUCE`, `SET_QTY`, or `ADD` operations using Unicode-safe regex patterns—eliminating ASCII word-boundary limitations for Devanagari Hindi script.
+Spoken input is first split on conjunctions like "and", ",", or "aur" so you can say multiple items in one command. Each resulting phrase is then classified by the intent engine using Unicode-safe regex patterns, which is important for correctly handling Devanagari script where standard ASCII word boundaries don't apply.
 
-Quantity expressions (e.g., *half kg*, *500g*, *1 1/2 doz*, *आधा लीटर*) are converted into normalized numeric and display values. Items are matched against a structured catalog using fuzzy token overlap and tag dictionaries (`products.js`). 
+Quantities are normalized before matching — so "half kg", "500g", and "aadha kilo" all resolve to the same value. Products are matched against the catalog using fuzzy token overlap with a tag dictionary in `products.js`.
 
-Validations enforce non-fallthrough execution: removal and reduction commands scan active cart items directly (`removeCartItemByDirectScan`) and never trigger accidental additions. State changes automatically sync with `localStorage`, trigger Web Audio API chimes, and update Text-To-Speech confirmations in the active language.
+The removal and reduction logic scans the active cart directly, so there's no risk of accidentally adding an item when you meant to remove it. Every state change is saved to localStorage, plays a chime, and triggers a spoken confirmation in whichever language is active.
