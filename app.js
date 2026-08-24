@@ -1,4 +1,4 @@
-// VoiceCart AI - Multilingual Synchronization & Dynamic Language Engine
+// VoiceCart AI - Multilingual Voice Shopping Engine with Full Removal & Quantity Update Support
 
 document.addEventListener('DOMContentLoaded', () => {
   // App State
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'item-2', name: 'Amul Taaza Toned Milk', hindiName: 'अमूल ताज़ा दूध', spanishName: 'Leche Entera Amul', frenchName: 'Lait Amul', category: 'Dairy & Eggs', numericQty: 1, displayQty: '1 L', price: 56, unit: 'L', checked: false }
   ];
   
-  let currentLanguage = 'en-IN'; 
+  let currentLanguage = 'en-IN'; // Synced with dropdown on load
   let speechSynthEnabled = true;
   let isListening = false;
   let maxPriceFilter = null;
@@ -29,16 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const recipeKitsContainer = document.getElementById('recipeKitsContainer');
   const clearAllBtn = document.getElementById('clearAllBtn');
 
+  // Sync initial language state with dropdown value
   if (langSelect) {
     currentLanguage = langSelect.value;
   }
 
+  // MULTILINGUAL RESOLVER: Resolves name according to currently selected dropdown language!
   function getLocalizedProductName(product) {
     if (!product) return '';
     if (currentLanguage === 'hi-IN') return product.hindiName || product.name;
     if (currentLanguage === 'es-ES') return product.spanishName || product.name;
     if (currentLanguage === 'fr-FR') return product.frenchName || product.name;
-    return product.name; 
+    return product.name;
   }
 
   // Load SpeechSynthesis Voices
@@ -153,8 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
       micBtn.classList.add('listening');
       micTranscript.style.display = 'flex';
       transcriptText.innerText = currentLanguage === 'hi-IN' ?
-        'सुन रहे हैं... बोलिए "एक दर्जन केले", "आधा किलो संतरा", या "१ लीटर दूध"' :
-        'Listening... Speak "1 doz bananas", "half kg oranges" or "1 L milk"';
+        'सुन रहे हैं... बोलिए "एक दर्जन केले", "दूध हटाओ", या "दूध २ लीटर करो"' :
+        'Listening... Speak "remove milk", "change milk to 2 L" or "1 doz bananas"';
       playSound('listen');
     };
 
@@ -203,8 +205,8 @@ document.addEventListener('DOMContentLoaded', () => {
   micBtn.addEventListener('click', () => {
     if (!SpeechRecognition) {
       const promptCmd = prompt(
-        'Type voice command (e.g. "एक दर्जन केले", "half kg oranges"):',
-        currentLanguage === 'hi-IN' ? 'एक दर्जन केले' : 'half kg oranges'
+        'Type voice command (e.g. "remove milk", "change milk to 2 L", "दूध हटाओ"):',
+        currentLanguage === 'hi-IN' ? 'दूध हटाओ' : 'remove milk'
       );
       if (promptCmd) {
         micTranscript.style.display = 'flex';
@@ -227,14 +229,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Language Selector Event Listener: INSTANTLY RE-RENDERS ALL PRODUCT CARDS & CART ITEMS!
+  // Language Selector Event Listener
   langSelect.addEventListener('change', (e) => {
     currentLanguage = e.target.value;
     if (recognition) recognition.lang = currentLanguage;
     loadVoices();
-    renderProductGrid();    // Instantly re-renders product cards with localized names
-    renderShoppingList();   // Instantly re-renders cart items with localized names
-    renderAISuggestions();  // Instantly re-renders AI cards & recipe kits in target language
+    renderProductGrid();
+    renderShoppingList();
+    renderAISuggestions();
 
     const langName = e.target.options[e.target.selectedIndex].text;
     showToast(`Language switched to ${langName}`, '🌐');
@@ -259,13 +261,16 @@ document.addEventListener('DOMContentLoaded', () => {
     speechToggle.style.borderColor = speechSynthEnabled ? '#a7f3d0' : '#fca5a5';
   });
 
-  // Multilingual Fraction Parser
+  // Multilingual Fraction & Quantity Parser
   function parseFractionQuantity(subPhrase) {
     const text = subPhrase.toLowerCase();
     
-    if (/ek darjan|ek darzan|1 darjan|ek dozen|एक दर्जन|आधा दर्जन|aadha darjan|1\/2 doz|half dozen|half doz/.test(text)) {
+    if (/ek darjan|ek darzan|1 darjan|ek dozen|एक दर्जन|आधा दर्जन|aadha darjan|1\/2 doz|half dozen|half doz|2 dozen|2 doz|do darjan|दो दर्जन/.test(text)) {
       if (text.includes('aadha') || text.includes('half') || text.includes('आधा')) {
         return { numericQty: 0.5, displayQty: '1/2 doz', defaultUnit: 'doz' };
+      }
+      if (text.includes('2 dozen') || text.includes('2 doz') || text.includes('do darjan') || text.includes('दो दर्जन')) {
+        return { numericQty: 2, displayQty: '2 doz', defaultUnit: 'doz' };
       }
       return { numericQty: 1, displayQty: '1 doz', defaultUnit: 'doz' };
     }
@@ -300,8 +305,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/दो किलो|2 किलो|2 केजी|do kilo/.test(text)) {
       return { numericQty: 2, displayQty: '2 kg', defaultUnit: 'kg' };
     }
+    if (/तीन किलो|3 किलो|3 केजी|teen kilo/.test(text)) {
+      return { numericQty: 3, displayQty: '3 kg', defaultUnit: 'kg' };
+    }
     if (/एक लीटर|1 लीटर|ek litre/.test(text)) {
       return { numericQty: 1, displayQty: '1 L', defaultUnit: 'L' };
+    }
+    if (/दो लीटर|2 लीटर|do litre/.test(text)) {
+      return { numericQty: 2, displayQty: '2 L', defaultUnit: 'L' };
+    }
+    if (/तीन लीटर|3 लीटर|teen litre/.test(text)) {
+      return { numericQty: 3, displayQty: '3 L', defaultUnit: 'L' };
     }
 
     const digitMatch = text.match(/(\d+(?:\.\d+)?|[०-९]+)\s*(kg|kilo|kilos|g|gram|grams|l|litre|litres|liter|liters|ml|doz|dozen|packet|packets|pkt|box|pcs|pieces|किलो|ग्राम|लीटर|दर्जन)?/i);
@@ -318,19 +332,25 @@ document.addEventListener('DOMContentLoaded', () => {
     return { numericQty: 1, displayQty: '1', defaultUnit: '' };
   }
 
-  // Clean sub-phrase to extract target item name
+  // Clean sub-phrase to extract clean item key
   function extractCleanItemName(subPhrase) {
     let clean = subPhrase
-      .replace(/\b(add karo|add|ऐड करो|ऐड|एड करो|एड|ऐडे करो|ऐडे|karo|kar do|करो|कर दो|कीजिये|लाओ|ला दो|चाहिए|खरीदना है|डालो|डाल दो|ले आओ|chahiye|bhi|do|quitar|hatao|nikalo|हटाओ|निकालो|delete|remove)\b/gi, '')
+      // Action & intent verbs
+      .replace(/\b(change quantity of|change quantity|update quantity of|update quantity|set quantity of|set quantity|make quantity|change to|update to|set to|make|change|update|set|increase|decrease|reduce|badhao|ghatao|karo|set karo|badha do|kam karo|cambiar|modifier)\b/gi, '')
+      .replace(/\b(remove|delete|take off|take out|cancel|drop|clear|don't want|dont want|hatao|hata do|nikalo|nikal do|हटाओ|हटा दो|निकालो|निकाल दो|quitar|eliminar|supprimer|enlever)\b/gi, '')
+      .replace(/\b(add karo|add|ऐड करो|ऐड|एड करो|एड|ऐडे करो|ऐडे|kar do|करो|कर दो|कीजिये|लाओ|ला दो|चाहिए|खरीदना है|डालो|डाल दो|ले आओ|chahiye|bhi|do)\b/gi, '')
       .replace(/\b(why|does|do|is|are|why is|why does|what|where|how|tell me|do you have|is there|available|in stock|not available|please|kyun|kyu|hai|kya|milega|mil sakta hai)\b/gi, '')
-      .replace(/\b(ek darjan|ek darzan|1 darjan|ek dozen|darjan|darzan|dozen|doz|एक दर्जन|आधा दर्जन|दरजन|दर्जन|half a kg|half kg|half kilo|1\/2 kg|aadha kilo|aadha kg|half a doz|half dozen|half doz|1\/2 doz|1\/2 dozen|quarter kg|1\/4 kg|3\/4 kg|one and a half kg|1\.5 kg|1 1\/2 kg|two and a half kg|2\.5 kg|2 1\/2 kg|500g|500 g|500 grams|250g|250 g|250 grams|half l|half litre|1\/2 l|आधा किलो|पाव किलो|डेढ़ किलो|ढाई किलो|आधा लीटर|एक लीटर|एक किलो|दो किलो|५०० ग्राम|२५० ग्राम|ek kilo|1 kilo|kilo|kg|l|litre|litre milk|litres)\b/gi, '')
+      .replace(/\b(ek darjan|ek darzan|1 darjan|ek dozen|darjan|darzan|dozen|doz|एक दर्जन|आधा दर्जन|दरजन|दर्जन|half a kg|half kg|half kilo|1\/2 kg|aadha kilo|aadha kg|half a doz|half dozen|half doz|1\/2 doz|1\/2 dozen|quarter kg|1\/4 kg|3\/4 kg|one and a half kg|1\.5 kg|1 1\/2 kg|two and a half kg|2\.5 kg|2 1\/2 kg|500g|500 g|500 grams|250g|250 g|250 grams|half l|half litre|1\/2 l|आधा किलो|पाव किलो|डेढ़ किलो|ढाई किलो|आधा लीटर|एक लीटर|एक किलो|दो किलो|तीन किलो|दो लीटर|तीन लीटर|५०० ग्राम|२५० ग्राम|ek kilo|1 kilo|kilo|kg|l|litre|litre milk|litres)\b/gi, '')
       .replace(/\b(\d+(?:\.\d+)?|[०-९]+)\s*(kg|kilo|kilos|g|gram|grams|l|litre|litres|liter|liters|ml|doz|dozen|packet|packets|pkt|box|pcs|pieces|pack of|bottles of|bags of|pouch of|किलो|ग्राम|लीटर|दर्जन)?\b/gi, '')
+      .replace(/\b(to|into|in|for|ki|ka|se|of)\b/gi, '')
       .trim();
 
     return clean;
   }
 
-  // Multilingual NLP Processor
+  // -------------------------------------------------------------
+  // ADVANCED MULTILINGUAL NLP PROCESSOR
+  // -------------------------------------------------------------
   function processVoiceCommand(text) {
     const rawText = text.toLowerCase().trim();
     console.log('Processing Command:', rawText);
@@ -394,20 +414,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return; 
     }
 
-    // Price Filter Search Command
-    const priceFilterMatch = rawText.match(/(?:under|below|less than|max|kam|कम)\s*(?:₹|rupees|rs\.?|रुपये)?\s*(\d+)/);
-    if (priceFilterMatch && !rawText.includes('add') && !rawText.includes('जोड़ो')) {
-      const maxPrice = parseFloat(priceFilterMatch[1]);
-      maxPriceFilter = maxPrice;
-      searchInput.value = rawText.replace(/(?:under|below|less than|max|kam|कम)\s*(?:₹|rupees|rs\.?|रुपये)?\s*\d+/g, '').trim();
-      renderProductGrid();
-
-      const filterMsg = currentLanguage === 'hi-IN' ? `₹${maxPrice} से कम के उत्पाद दिखाए जा रहे हैं` : `Filtering items under ₹${maxPrice}`;
-      speak(filterMsg);
-      showToast(filterMsg, '🔍');
-      return;
-    }
-
     // MULTI-ITEM SENTENCE SPLITTING
     const itemSubPhrases = rawText
       .split(/\s*(?:,\s*|\s+and\s+|\s+&\s+|\s+plus\s+|\s+also\s+|\s+along with\s+|\s+aur\s+|\s+tatha\s+|\s+और\s+|\s+तथा\s+)\s*/)
@@ -415,12 +421,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let itemsAdded = [];
     let itemsRemoved = [];
+    let itemsUpdated = [];
     let itemsUnavailable = [];
 
-    const isSentenceRemove = /^(remove|delete|take off|cancel|quitar|hatao|delete|हटाओ|निकालो)/.test(rawText);
+    const isSentenceRemove = /\b(remove|delete|take off|take out|cancel|drop|clear|don't want|dont want|hatao|hata do|nikalo|nikal do|हटाओ|हटा दो|निकालो|निकाल दो|quitar|eliminar|supprimer|enlever)\b/i.test(rawText);
+    const isSentenceUpdateQty = /\b(change quantity|update quantity|set quantity|change|update|set|make|badhao|ghatao|badha do|kam karo|karo|set karo|cambiar|modifier)\b/i.test(rawText);
 
     itemSubPhrases.forEach(subPhrase => {
-      const isRemoveCmd = isSentenceRemove || /\b(remove|delete|take off|cancel|quitar|hatao|हटाओ|निकालो)\b/.test(subPhrase);
+      const isRemoveCmd = isSentenceRemove || /\b(remove|delete|take off|take out|cancel|drop|clear|don't want|dont want|hatao|hata do|nikalo|nikal do|हटाओ|हटा दो|निकालो|निकाल दो|quitar|eliminar|supprimer|enlever)\b/i.test(subPhrase);
+      const isUpdateQtyCmd = isSentenceUpdateQty || /\b(change quantity|update quantity|set quantity|change|update|set|make|badhao|ghatao|badha do|kam karo|karo|set karo|cambiar|modifier)\b/i.test(subPhrase);
 
       const parsedQtyObj = parseFractionQuantity(subPhrase);
       const cleanItemKey = extractCleanItemName(subPhrase);
@@ -437,9 +446,39 @@ document.addEventListener('DOMContentLoaded', () => {
       );
 
       if (isRemoveCmd) {
-        const removed = executeRemoveItemByName(cleanItemKey);
-        if (removed) itemsRemoved.push(matchedCatalogItem ? getLocalizedProductName(matchedCatalogItem) : cleanItemKey);
+        // EXECUTE VOICE REMOVAL
+        const removedItemName = executeRemoveItemByName(cleanItemKey, matchedCatalogItem);
+        if (removedItemName) {
+          itemsRemoved.push(removedItemName);
+        } else {
+          itemsUnavailable.push(capitalize(cleanItemKey));
+        }
+      } else if (isUpdateQtyCmd) {
+        // EXECUTE VOICE QUANTITY CHANGE / UPDATE
+        const updatedItemName = executeUpdateQtyItem(cleanItemKey, matchedCatalogItem, parsedQtyObj);
+        if (updatedItemName) {
+          itemsUpdated.push(`${updatedItemName} (${parsedQtyObj.displayQty})`);
+        } else {
+          // If not in cart, add it with requested quantity
+          if (matchedCatalogItem) {
+            executeAddItem({
+              name: matchedCatalogItem.name,
+              hindiName: matchedCatalogItem.hindiName,
+              spanishName: matchedCatalogItem.spanishName,
+              frenchName: matchedCatalogItem.frenchName,
+              category: matchedCatalogItem.category,
+              price: matchedCatalogItem.price,
+              unit: matchedCatalogItem.unit,
+              numericQty: parsedQtyObj.numericQty,
+              displayQty: parsedQtyObj.displayQty !== '1' ? parsedQtyObj.displayQty : matchedCatalogItem.unit
+            });
+            itemsAdded.push(`${parsedQtyObj.displayQty !== '1' ? parsedQtyObj.displayQty + ' ' : ''}${getLocalizedProductName(matchedCatalogItem)}`);
+          } else {
+            itemsUnavailable.push(capitalize(cleanItemKey));
+          }
+        }
       } else {
+        // EXECUTE ADD ITEM
         if (matchedCatalogItem) {
           executeAddItem({
             name: matchedCatalogItem.name,
@@ -459,7 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Provide Feedback in Selected Language
+    // Provide Voice & Visual Feedback
     if (itemsAdded.length > 0) {
       playSound('add');
       saveState();
@@ -480,11 +519,21 @@ document.addEventListener('DOMContentLoaded', () => {
       speak(feedbackMsg);
     }
 
-    if (itemsUnavailable.length > 0) {
+    if (itemsUpdated.length > 0) {
+      playSound('add');
+      saveState();
+      const feedbackMsg = currentLanguage === 'hi-IN' ?
+        `${itemsUpdated.join(', ')} की मात्रा बदल दी गई` :
+        `Updated quantity for ${itemsUpdated.join(', ')}`;
+      showToast(feedbackMsg, '✏️');
+      speak(feedbackMsg);
+    }
+
+    if (itemsUnavailable.length > 0 && itemsAdded.length === 0 && itemsRemoved.length === 0 && itemsUpdated.length === 0) {
       playSound('error');
       const unavailMsg = currentLanguage === 'hi-IN' ?
         `${itemsUnavailable.join(', ')} उपलब्ध नहीं है` :
-        `${itemsUnavailable.join(', ')} is not available`;
+        `${itemsUnavailable.join(', ')} is not available in list or store`;
       showToast(unavailMsg, '❌');
       speak(unavailMsg);
     }
@@ -518,13 +567,49 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function executeRemoveItemByName(name) {
-    const initialLen = shoppingList.length;
-    shoppingList = shoppingList.filter(item =>
-      !item.name.toLowerCase().includes(name.toLowerCase()) &&
-      !(item.hindiName && item.hindiName.toLowerCase().includes(name.toLowerCase()))
+  // Robust Execute Voice Removal By Name, Translation & Tags
+  function executeRemoveItemByName(cleanKey, matchedCatalogItem) {
+    const keyLower = cleanKey.toLowerCase().trim();
+    let removedItemName = null;
+
+    shoppingList = shoppingList.filter(item => {
+      const isMatch =
+        (matchedCatalogItem && item.name.toLowerCase() === matchedCatalogItem.name.toLowerCase()) ||
+        item.name.toLowerCase().includes(keyLower) ||
+        (item.hindiName && item.hindiName.toLowerCase().includes(keyLower)) ||
+        (item.spanishName && item.spanishName.toLowerCase().includes(keyLower)) ||
+        (item.frenchName && item.frenchName.toLowerCase().includes(keyLower)) ||
+        (matchedCatalogItem && matchedCatalogItem.tags.some(t => t.toLowerCase() === keyLower || keyLower.includes(t.toLowerCase())));
+
+      if (isMatch) {
+        removedItemName = getLocalizedProductName(item);
+        return false; // Remove from shoppingList!
+      }
+      return true; // Keep in shoppingList
+    });
+
+    return removedItemName;
+  }
+
+  // Execute Voice Quantity Update
+  function executeUpdateQtyItem(cleanKey, matchedCatalogItem, parsedQtyObj) {
+    const keyLower = cleanKey.toLowerCase().trim();
+    let targetItem = shoppingList.find(item =>
+      (matchedCatalogItem && item.name.toLowerCase() === matchedCatalogItem.name.toLowerCase()) ||
+      item.name.toLowerCase().includes(keyLower) ||
+      (item.hindiName && item.hindiName.toLowerCase().includes(keyLower)) ||
+      (item.spanishName && item.spanishName.toLowerCase().includes(keyLower)) ||
+      (item.frenchName && item.frenchName.toLowerCase().includes(keyLower)) ||
+      (matchedCatalogItem && matchedCatalogItem.tags.some(t => t.toLowerCase() === keyLower || keyLower.includes(t.toLowerCase())))
     );
-    return shoppingList.length < initialLen;
+
+    if (targetItem) {
+      targetItem.numericQty = parsedQtyObj.numericQty;
+      targetItem.displayQty = parsedQtyObj.displayQty !== '1' ? parsedQtyObj.displayQty : targetItem.unit;
+      return getLocalizedProductName(targetItem);
+    }
+
+    return null;
   }
 
   function clearShoppingList() {
@@ -542,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // Render Shopping List UI (Updates Product Name in Selected Language)
+  // Render Shopping List UI
   // -------------------------------------------------------------
   function renderShoppingList() {
     if (shoppingList.length === 0) {
@@ -550,7 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="empty-state">
           <div class="empty-icon">🛒</div>
           <p style="font-weight: 700; color: #1e1b4b;">${currentLanguage === 'hi-IN' ? 'आपकी लिस्ट खाली है!' : 'Your shopping list is empty!'}</p>
-          <p style="font-size: 0.85rem; margin-top: 0.25rem;">${currentLanguage === 'hi-IN' ? 'माइक दबाएं और कहें <strong>"एक दर्जन केले", "आधा किलो संतरा" या "१ लीटर दूध"</strong>' : 'Tap the mic or say <strong>"1 doz bananas", "half kg oranges" or "1 L milk"</strong>'}</p>
+          <p style="font-size: 0.85rem; margin-top: 0.25rem;">${currentLanguage === 'hi-IN' ? 'माइक दबाएं और कहें <strong>"दूध हटाओ"</strong> या <strong>"दूध २ लीटर करो"</strong>' : 'Tap the mic or say <strong>"remove milk"</strong> or <strong>"change milk to 2 L"</strong>'}</p>
         </div>
       `;
       totalItemCount.innerText = '0';
@@ -772,9 +857,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // -------------------------------------------------------------
-  // Render Homepage & Search Product Grid (Dynamically localized Product Titles)
-  // -------------------------------------------------------------
+  // Render Homepage & Search Product Grid
   function renderProductGrid() {
     const query = searchInput.value.toLowerCase().trim();
     
